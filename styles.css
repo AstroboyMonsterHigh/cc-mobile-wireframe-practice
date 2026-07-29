@@ -4,6 +4,31 @@ mobile wireframe
 Codecademy
 */
 
+/* base styles = mobile, no media query needed */
+.card {
+  display: block;
+  width: 100%;
+}
+
+/* tablet and up */
+@media (min-width: 600px) {
+  .card { display: flex; }
+}
+
+/* desktop and up */
+@media (min-width: 1024px) {
+  .card { max-width: 960px; }
+}
+
+button, a {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.6rem 1rem;
+}
+
+
+/* -- My Edits -- */
+
 /* Header */
 .header {
     display: flex;
@@ -23,12 +48,32 @@ Codecademy
 
 /* Activity */
 .card {
-    border: 2px solid purple;
-    display: flex;
+    display: block;
 }
 
 .card-box {
-    border: 2px solid red;
+    border: 2px solid black;
+    display: flex;
+    max-width: 350px;
 }
+
+.card-box, .card-icon {
+    border-radius: 5px;
+}
+
+.card-icon, .card-text {
+    display: flex;
+    align-items: center;
+    margin: 10px;
+}
+
+.card-icon {
+    border: 2px solid purple;
+    background-color: #e2e2e2;
+    padding: 5px;
+}
+
+.card-text {
+} 
 
 /* Footer */

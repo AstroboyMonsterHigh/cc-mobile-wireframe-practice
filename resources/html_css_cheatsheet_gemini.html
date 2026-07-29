@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- 1. VIEWPORT META TAG: ESSENTIAL FOR MOBILE -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile CSS & HTML Interactive Cheatsheet</title>
+  <style>
+    /* ==========================================================================
+       2. GLOBAL RESET & BORDER-BOX
+       Preventing element padding/borders from causing horizontal overflow.
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      color: #1e293b;
+      background-color: #f8fafc;
+      padding: 1rem;
+      /* Improve touch responsiveness */
+      touch-action: manipulation;
+    }
+
+    header {
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+    }
+
+    p.subtitle {
+      color: #64748b;
+      font-size: 0.95rem;
+    }
+
+    /* ==========================================================================
+       DEMO CONTAINER STYLING
+       ========================================================================== */
+    section {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: #2563eb;
+    }
+
+    .demo-desc {
+      font-size: 0.875rem;
+      color: #475569;
+      margin-bottom: 1rem;
+    }
+
+    /* ==========================================================================
+       DEMO 1: TOUCH TARGETS (44px/48px RULES)
+       ========================================================================== */
+    .touch-grid {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* Inaccessible target: Too small for thumbs */
+    .btn-bad {
+      padding: 2px 6px;
+      font-size: 11px;
+      background: #ef4444;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* Accessible target: Follows Google Material / Apple HIG guidelines */
+    .btn-good {
+      min-height: 48px;
+      min-width: 48px;
+      padding: 12px 20px;
+      font-size: 16px;
+      background: #22c55e;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .touch-output {
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #0f172a;
+      min-height: 1.25rem;
+    }
+
+    /* ==========================================================================
+       DEMO 2: FLUID MEDIA & CONTAINMENT
+       ========================================================================== */
+    .media-container {
+      width: 100%;
+      background: #0f172a;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+
+    /* 4. FLUID MEDIA RULE: Ensures images scale within parent bounds */
+    .responsive-img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+      margin: 0 auto;
+    }
+
+    /* ==========================================================================
+       DEMO 3: MEDIA QUERIES & MOBILE-FIRST FLEXBOX
+       ========================================================================== */
+    /* Base styles: Mobile (Stacked vertical) */
+    .flex-demo {
+      display: flex;
+      flex-direction: column; 
+      gap: 0.75rem;
+    }
+
+    .flex-card {
+      background: #3b82f6;
+      color: white;
+      padding: 1rem;
+      border-radius: 6px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    /* 5. MEDIA QUERY: Multi-column breakpoint for larger viewports */
+    @media (min-width: 640px) {
+      .flex-demo {
+        flex-direction: row; /* Switch to horizontal layout */
+      }
+      .flex-card {
+        flex: 1;
+      }
+    }
+
+    /* ==========================================================================
+       DEMO 4: INTERACTIVE UNITS EXPLORER (px vs rem vs em)
+       ========================================================================== */
+    .unit-controls {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .unit-box {
+      padding: 0.75rem;
+      background: #f8fafc;
+      border-left: 4px solid #2563eb;
+      margin-bottom: 0.5rem;
+    }
+
+    .text-px { font-size: 16px; }
+    .text-rem { font-size: 1rem; }
+
+    /* ==========================================================================
+       CODE SNIPPET STYLING
+       ========================================================================== */
+    pre {
+      background: #0f172a;
+      color: #38bdf8;
+      padding: 0.75rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      overflow-x: auto;
+      margin-top: 0.75rem;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Mobile CSS & HTML Interactive Cheatsheet</h1>
+    <p class="subtitle">Live demo of viewport management, touch targets, fluid media, and breakpoints.</p>
+  </header>
+
+  <!-- DEMO 1: TOUCH TARGETS -->
+  <section>
+    <h2>1. Touch Targets & Minimum Sizes</h2>
+    <p class="demo-desc">Tap both buttons. Small targets increase accidental mis-clicks on touchscreens. A minimum target height/width of <strong>48px</strong> ensures accessible interaction.</p>
+    
+    <div class="touch-grid">
+      <button class="btn-bad" onclick="registerTap('Hard to tap accurately (Under 20px target)')">Small Target</button>
+      <button class="btn-good" onclick="registerTap('Easy touch target (48px target met)')">Accessible Target</button>
+    </div>
+    <div class="touch-output" id="tap-feedback">Tap a button above...</div>
+
+    <pre><code>/* Recommended Touch Target Style */
+.btn-good {
+  min-height: 48px;
+  min-width: 48px;
+  padding: 12px 20px;
+}</code></pre>
+  </section>
+
+  <!-- DEMO 2: FLUID MEDIA -->
+  <section>
+    <h2>2. Fluid Media Containment</h2>
+    <p class="demo-desc">Without <code>max-width: 100%</code>, high-resolution imagery will overflow the screen width and break mobile layouts. Resize your viewport to observe scaling.</p>
+    
+    <div class="media-container">
+      <img 
+        src="https://cdn.mos.cms.futurecdn.net/khFPxsQnHBMwjXkGCXtWB8-840-80.webp" 
+        alt="Raspberry Pi board on display" 
+        class="responsive-img" 
+        loading="lazy"
+        width="840" 
+        height="473"
+      >
+    </div>
+
+    <pre><code>/* Prevent image viewport breakout */
+img, video {
+  max-width: 100%;
+  height: auto;
+}</code></pre>
+  </section>
+
+  <!-- DEMO 3: MEDIA QUERIES -->
+  <section>
+    <h2>3. Responsive Flexbox & Media Queries</h2>
+    <p class="demo-desc">This layout uses a mobile-first approach: items stack vertically (column) by default, then realign horizontally (row) when the viewport width is <strong>640px or wider</strong>.</p>
+    
+    <div class="flex-demo">
+      <div class="flex-card">Component A</div>
+      <div class="flex-card">Component B</div>
+      <div class="flex-card">Component C</div>
+    </div>
+
+    <pre><code>/* Mobile-First Stacked Layout */
+.flex-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Tablet/Desktop Overrides */
+@media (min-width: 640px) {
+  .flex-demo {
+    flex-direction: row;
+  }
+}</code></pre>
+  </section>
+
+  <!-- DEMO 4: RELATIVE VS ABSOLUTE UNITS -->
+  <section>
+    <h2>4. Relative (`rem`) vs. Absolute (`px`) Scaling</h2>
+    <p class="demo-desc">Adjust the root font size below to see how relative units (`rem`) dynamically adjust based on root preferences, whereas absolute units (`px`) stay static.</p>
+    
+    <div class="unit-controls">
+      <label for="base-size">Root Font Size: </label>
+      <select id="base-size" onchange="updateBaseSize(this.value)">
+        <option value="16px">16px (Default)</option>
+        <option value="20px">20px (User enlarged text)</option>
+        <option value="12px">12px (User reduced text)</option>
+      </select>
+    </div>
+
+    <div class="unit-box">
+      <p class="text-px">Absolute Unit: Fixed at 16px</p>
+    </div>
+    <div class="unit-box">
+      <p class="text-rem">Relative Unit: Scaled at 1rem</p>
+    </div>
+  </section>
+
+  <script>
+    function registerTap(message) {
+      document.getElementById('tap-feedback').innerText = 'Event Output: ' + message;
+    }
+
+    function updateBaseSize(size) {
+      document.documentElement.style.fontSize = size;
+    }
+  </script>
+
+</body>
+</html>

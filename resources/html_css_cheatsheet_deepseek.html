@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+
+    <!-- 
+      ============================================================
+      ESSENTIAL META TAGS FOR MOBILE DEVICES
+      ============================================================
+    -->
+
+    <!-- 
+      1. VIEWPORT 
+      This is the SINGLE MOST IMPORTANT meta tag for mobile.
+      It tells the browser to set the viewport width to the 
+      device width and start at 1:1 scale (no zoom).
+    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- 
+      Optional: prevent zooming (use with caution - affects accessibility)
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    -->
+
+    <!-- 
+      2. THEME COLOR (for Chrome on Android)
+      Controls the browser toolbar color.
+    -->
+    <meta name="theme-color" content="#317EFB" />
+
+    <!-- 
+      3. APPLE META TAGS (iOS Safari)
+      - apple-mobile-web-app-capable: full‑screen mode (like an app)
+      - apple-mobile-web-app-status-bar-style: style of the status bar
+    -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <title>📱 Mobile CSS Cheatsheet</title>
+
+    <style>
+        /* 
+          ============================================================
+          CSS RESET / BASE SETTINGS FOR MOBILE
+          ============================================================
+        */
+
+        /* 
+          1. BOX-SIZING 
+          Makes padding and border included in the element's total width.
+          This is a lifesaver on mobile!
+        */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* 
+          2. HTML & BODY 
+          Ensure the page always fills the screen height.
+        */
+        html {
+            /* Smooth scrolling (optional) */
+            scroll-behavior: smooth;
+            /* Prevents text size adjustment on orientation change */
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            /* 
+              Minimum font size for readability on mobile 
+              (16px prevents iOS from zooming in on inputs)
+            */
+            font-size: 16px;
+            background: #f4f7fc;
+            color: #1e293b;
+            padding: 16px;
+            min-height: 100vh;
+            min-height: 100dvh; /* dynamic viewport height (newer) */
+        }
+
+        /* 
+          ============================================================
+          MOBILE-FRIENDLY TYPOGRAPHY
+          ============================================================
+        */
+
+        h1 {
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            /* clamp(min, preferred, max) */
+            margin-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: clamp(1.4rem, 4vw, 2.2rem);
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        h3 {
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            margin-bottom: 0.5rem;
+        }
+
+        p,
+        li {
+            font-size: 1rem;
+            /* 16px base – comfortable reading */
+            max-width: 70ch;
+            /* limit line length for readability */
+        }
+
+        /* 
+          ============================================================
+          MOBILE-FRIENDLY LAYOUT – FLEXBOX & GRID
+          ============================================================
+        */
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 8px;
+        }
+
+        /* 
+          Flexbox card grid – adapts to screen width 
+        */
+        .card-grid {
+            display: grid;
+            gap: 1rem;
+            /* 
+              Auto-fit with a minimum column width of 280px.
+              This creates a responsive grid without media queries!
+            */
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            margin: 1.5rem 0;
+        }
+
+        .card {
+            background: white;
+            padding: 1.25rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.2s;
+        }
+
+        /* 
+          ============================================================
+          TOUCH-FRIENDLY BUTTONS & INPUTS
+          ============================================================
+        */
+
+        button,
+        .btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            /* bigger touch target (minimum 44px) */
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 40px;
+            cursor: pointer;
+            /* 
+              Prevent double-tap zoom on mobile 
+              (only if you handle clicks via JS, otherwise okay)
+            */
+            touch-action: manipulation;
+            transition: background 0.2s, transform 0.1s;
+            /* 
+              Ensure text is not selectable (optional) 
+            */
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            min-height: 44px;
+            min-width: 44px;
+        }
+
+        button:active,
+        .btn:active {
+            background: #1d4ed8;
+            transform: scale(0.96);
+        }
+
+        /* 
+          Input fields – make them big and easy to tap 
+        */
+        input,
+        textarea,
+        select {
+            font-size: 16px !important;
+            /* Prevents iOS zoom on focus */
+            padding: 12px 16px;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            transition: border-color 0.2s;
+            /* Minimum touch target */
+            min-height: 48px;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 4px;
+            margin-top: 12px;
+        }
+
+        /* 
+          ============================================================
+          RESPONSIVE IMAGES
+          ============================================================
+        */
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 12px;
+        }
+
+        /* 
+          ============================================================
+          MEDIA QUERIES – BREAKPOINT EXAMPLES
+          ============================================================
+        */
+
+        /* Small phones (portrait) – extra adjustments */
+        @media (max-width: 480px) {
+            body {
+                padding: 12px;
+            }
+            .card {
+                padding: 1rem;
+            }
+            button,
+            .btn {
+                width: 100%;
+                /* full-width buttons on tiny screens */
+                justify-content: center;
+                text-align: center;
+            }
+        }
+
+        /* Tablets / large phones landscape */
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .card-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Desktop – not necessary but included */
+        @media (min-width: 1025px) {
+            .card-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* 
+          ============================================================
+          UTILITY CLASSES (handy for mobile)
+          ============================================================
+        */
+
+        /* Hide element only on mobile */
+        .hide-mobile {
+            display: none;
+        }
+        @media (min-width: 640px) {
+            .hide-mobile {
+                display: block;
+            }
+            .hide-desktop {
+                display: none;
+            }
+        }
+
+        /* Spacing helpers */
+        .mt-1 {
+            margin-top: 0.5rem;
+        }
+        .mt-2 {
+            margin-top: 1rem;
+        }
+        .mt-3 {
+            margin-top: 1.5rem;
+        }
+        .mb-1 {
+            margin-bottom: 0.5rem;
+        }
+        .mb-2 {
+            margin-bottom: 1rem;
+        }
+        .mb-3 {
+            margin-bottom: 1.5rem;
+        }
+        .text-center {
+            text-align: center;
+        }
+
+        /* 
+          ============================================================
+          SPECIAL MOBILE FEATURE: SAFE AREA INSETS (notched phones)
+          ============================================================
+        */
+        .safe-padding {
+            padding: 16px;
+            padding: env(safe-area-inset-top) env(safe-area-inset-right)
+                env(safe-area-inset-bottom) env(safe-area-inset-left);
+        }
+
+        /* 
+          ============================================================
+          DARK MODE SUPPORT (optional but nice)
+          ============================================================
+        */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: #0f172a;
+                color: #e2e8f0;
+            }
+            .card {
+                background: #1e293b;
+                border-color: #334155;
+            }
+            input,
+            textarea,
+            select {
+                background: #1e293b;
+                color: #e2e8f0;
+                border-color: #475569;
+            }
+        }
+
+        /* 
+          ============================================================
+          DEMO STYLES – just to make the cheatsheet look nice
+          ============================================================
+        */
+        .cheatsheet-header {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            padding: 2rem 1.5rem;
+            border-radius: 24px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .cheatsheet-header h1 {
+            margin-bottom: 0.25rem;
+        }
+        .cheatsheet-header p {
+            max-width: 100%;
+            opacity: 0.9;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .code-block {
+            background: #1e293b;
+            color: #a5f3fc;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            margin: 8px 0 12px 0;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        hr {
+            border: none;
+            border-top: 2px dashed #cbd5e1;
+            margin: 2.5rem 0;
+        }
+        @media (prefers-color-scheme: dark) {
+            hr {
+                border-color: #334155;
+            }
+        }
+
+        /* 
+          ============================================================
+          INTERACTIVE DEMO SPECIFIC STYLES (FIXED)
+          ============================================================
+        */
+        .demo-feedback {
+            margin-top: 12px;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .demo-feedback.show {
+            opacity: 1;
+        }
+
+        .demo-feedback.success {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+        }
+
+        .demo-feedback.info {
+            background: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #93c5fd;
+        }
+
+        .demo-feedback.warning {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fcd34d;
+        }
+
+        .interactive-card {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .interactive-card:active {
+            transform: scale(0.97);
+        }
+
+        .click-counter {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2563eb;
+            display: inline-block;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .color-box {
+            width: 100%;
+            height: 80px;
+            border-radius: 12px;
+            transition: background-color 0.3s ease;
+            background: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        /* Demo specific button overrides */
+        .demo-btn-primary {
+            background: #2563eb;
+        }
+
+        .demo-btn-success {
+            background: #16a34a;
+        }
+
+        .demo-btn-danger {
+            background: #dc2626;
+        }
+
+        .demo-btn-primary:active {
+            background: #1d4ed8;
+        }
+        .demo-btn-success:active {
+            background: #15803d;
+        }
+        .demo-btn-danger:active {
+            background: #b91c1c;
+        }
+
+        /* Responsive image demo */
+        .demo-image-container {
+            background: #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            min-height: 150px;
+        }
+
+        .demo-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            min-height: 150px;
+            cursor: pointer;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .demo-feedback.success {
+                background: #065f46;
+                color: #a7f3d0;
+                border-color: #34d399;
+            }
+            .demo-feedback.info {
+                background: #1e3a5f;
+                color: #93c5fd;
+                border-color: #60a5fa;
+            }
+            .demo-feedback.warning {
+                background: #78350f;
+                color: #fbbf24;
+                border-color: #f59e0b;
+            }
+            .demo-image-container {
+                background: #334155;
+            }
+        }
+
+        /* 
+          ============================================================
+          CHECKLIST STYLES (FIXED SPACING)
+          ============================================================
+        */
+        .checklist-section {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .checklist-section h2 {
+            margin-top: 0;
+        }
+
+        .checklist-section ul {
+            padding-left: 1.5rem;
+            max-width: 100%;
+            list-style: none;
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .checklist-section ul li {
+            padding: 0.75rem 1rem;
+            background: #f8fafc;
+            border-radius: 10px;
+            border-left: 4px solid #2563eb;
+            max-width: 100%;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .checklist-section {
+                background: #1e293b;
+                border-color: #334155;
+            }
+            .checklist-section ul li {
+                background: #0f172a;
+            }
+        }
+
+        .footer-note {
+            margin-top: 2rem;
+            text-align: center;
+            opacity: 0.7;
+            font-size: 0.9rem;
+            padding: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <div class="cheatsheet-header">
+            <span class="badge">📱 Mobile First</span>
+            <h1>CSS &amp; HTML Cheatsheet</h1>
+            <p>Essential settings for mobile devices — beginner friendly</p>
+        </div>
+
+        <!-- 
+          ============================================================
+          HTML CHEATSHEET SECTION
+          ============================================================
+        -->
+        <h2>📄 HTML Meta Tags (must-haves)</h2>
+        <div class="card-grid">
+            <div class="card">
+                <h3>Viewport</h3>
+                <div class="code-block">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</div>
+                <p>✅ <strong>Essential</strong> — sets width to device width.</p>
+            </div>
+            <div class="card">
+                <h3>Theme Color</h3>
+                <div class="code-block">&lt;meta name="theme-color" content="#317EFB"&gt;</div>
+                <p>🎨 Colors the browser toolbar (Android).</p>
+            </div>
+            <div class="card">
+                <h3>Apple Full‑Screen</h3>
+                <div class="code-block">&lt;meta name="apple-mobile-web-app-capable" content="yes"&gt;</div>
+                <p>📲 Hides Safari UI when added to home screen.</p>
+            </div>
+        </div>
+
+        <hr />
+
+        <!-- 
+          ============================================================
+          CSS CHEATSHEET SECTION
+          ============================================================
+        -->
+        <h2>🎨 CSS Mobile Settings</h2>
+
+        <div class="card-grid">
+            <div class="card">
+                <h3>1. Box‑sizing</h3>
+                <div class="code-block">* { box-sizing: border-box; }</div>
+                <p>Padding &amp; border are included in width. <br />🔑 <strong>Always use this.</strong></p>
+            </div>
+
+            <div class="card">
+                <h3>2. Font size (16px base)</h3>
+                <div class="code-block">body { font-size: 16px; }</div>
+                <p>Prevents iOS zoom on inputs. <br />📏 Use <code>clamp()</code> for responsive headings.</p>
+            </div>
+
+            <div class="card">
+                <h3>3. Touch targets</h3>
+                <div class="code-block">button, .btn { <br />&nbsp;&nbsp;padding: 14px 28px; <br />&nbsp;&nbsp;min-height: 44px; <br />}</div>
+                <p>👆 Minimum 44px for comfortable tapping.</p>
+            </div>
+
+            <div class="card">
+                <h3>4. Responsive Grid</h3>
+                <div class="code-block">.grid { <br />&nbsp;&nbsp;display: grid; <br />&nbsp;&nbsp;grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); <br />}</div>
+                <p>📐 Auto‑adapts columns without media queries.</p>
+            </div>
+
+            <div class="card">
+                <h3>5. Images</h3>
+                <div class="code-block">img { <br />&nbsp;&nbsp;max-width: 100%; <br />&nbsp;&nbsp;height: auto; <br />}</div>
+                <p>🖼️ Never wider than the screen.</p>
+            </div>
+
+            <div class="card">
+                <h3>6. Safe Area Insets</h3>
+                <div class="code-block">.safe { <br />&nbsp;&nbsp;padding: env(safe-area-inset-top) env(safe-area-inset-right) ...; <br />}</div>
+                <p>📱 Avoid notches &amp; home indicators.</p>
+            </div>
+        </div>
+
+        <hr />
+
+        <!-- 
+          ============================================================
+          MEDIA QUERY EXAMPLES
+          ============================================================
+        -->
+        <h2>📐 Common Media Queries</h2>
+        <div class="card-grid">
+            <div class="card">
+                <h3>Small phones</h3>
+                <div class="code-block">@media (max-width: 480px) { <br />&nbsp;&nbsp;/* styles for tiny screens */ <br />}</div>
+            </div>
+            <div class="card">
+                <h3>Tablets</h3>
+                <div class="code-block">@media (min-width: 768px) and (max-width: 1024px) { <br />&nbsp;&nbsp;/* tablet styles */ <br />}</div>
+            </div>
+            <div class="card">
+                <h3>Dark mode</h3>
+                <div class="code-block">@media (prefers-color-scheme: dark) { <br />&nbsp;&nbsp;/* dark theme */ <br />}</div>
+            </div>
+            <div class="card">
+                <h3>Orientation</h3>
+                <div class="code-block">@media (orientation: landscape) { <br />&nbsp;&nbsp;/* landscape styles */ <br />}</div>
+            </div>
+        </div>
+
+        <hr />
+
+        <!-- 
+          ============================================================
+          INTERACTIVE DEMO (FIXED - NOW FULLY WORKING)
+          ============================================================
+        -->
+        <h2>🧪 Interactive Demo</h2>
+        <p class="mb-3">Click/tap the cards below to see mobile-friendly interactions in action!</p>
+        
+        <div class="card-grid">
+            <!-- Demo Card 1: Button with counter -->
+            <div class="card interactive-card" id="demoCard1">
+                <h3>🔘 Touch Feedback</h3>
+                <button class="btn demo-btn-primary" id="demoButton" style="width: auto;">
+                    Tap me! 
+                    <span class="click-counter" id="clickCount">0</span>
+                </button>
+                <div class="demo-feedback" id="buttonFeedback">
+                    <span>👆</span>
+                    <span id="feedbackMessage">Button tapped!</span>
+                </div>
+                <p class="mt-1" style="font-size: 0.85rem; opacity: 0.7;">
+                    ✅ 44px+ touch target • Scales on tap • Shows feedback
+                </p>
+            </div>
+
+            <!-- Demo Card 2: Color changer -->
+            <div class="card interactive-card" id="demoCard2">
+                <h3>🎨 Interactive Color Box</h3>
+                <div class="color-box" id="colorBox">
+                    Tap to change color
+                </div>
+                <div class="demo-feedback" id="colorFeedback">
+                    <span>🎨</span>
+                    <span id="colorMessage">Color changed!</span>
+                </div>
+                <div style="display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap;">
+                    <button class="btn demo-btn-primary" data-color="#2563eb" style="flex:1; min-width:60px;">Blue</button>
+                    <button class="btn demo-btn-success" data-color="#16a34a" style="flex:1; min-width:60px;">Green</button>
+                    <button class="btn demo-btn-danger" data-color="#dc2626" style="flex:1; min-width:60px;">Red</button>
+                </div>
+                <p class="mt-1" style="font-size: 0.85rem; opacity: 0.7;">
+                    ✅ Shows color change with smooth transition
+                </p>
+            </div>
+
+            <!-- Demo Card 3: Input field -->
+            <div class="card interactive-card" id="demoCard3">
+                <h3>✏️ Smart Input</h3>
+                <label for="demoInput">Type something:</label>
+                <input id="demoInput" type="text" placeholder="Start typing..." />
+                <div class="demo-feedback" id="inputFeedback">
+                    <span>✏️</span>
+                    <span id="inputMessage">You typed: <span id="typedText">(nothing yet)</span></span>
+                </div>
+                <p class="mt-1" style="font-size: 0.85rem; opacity: 0.7;">
+                    ✅ 16px font prevents iOS zoom • Shows real-time feedback
+                </p>
+            </div>
+        </div>
+
+        <!-- Demo Card 4: Responsive image (separate) -->
+        <div class="card-grid" style="grid-template-columns: 1fr;">
+            <div class="card interactive-card" id="demoCard4">
+                <h3>🖼️ Responsive Image Demo</h3>
+                <div class="demo-image-container">
+                    <img src="https://placehold.co/800x300/2563eb/white?text=Responsive+Image+-+Scales+to+fit" 
+                         alt="Responsive demo image" 
+                         id="demoImage" />
+                </div>
+                <div class="demo-feedback" id="imageFeedback">
+                    <span>🖼️</span>
+                    <span id="imageMessage">Tap image to change it!</span>
+                </div>
+                <p class="mt-1" style="font-size: 0.85rem; opacity: 0.7;">
+                    ✅ max-width: 100% • height: auto • Never wider than screen
+                </p>
+            </div>
+        </div>
+
+        <hr />
+
+        <!-- 
+          ============================================================
+          QUICK REFERENCE LIST (summary) - FIXED SPACING
+          ============================================================
+        -->
+        <div class="checklist-section">
+            <h2>📋 Quick Checklist</h2>
+            <ul>
+                <li>✅ <strong>Viewport</strong> meta tag</li>
+                <li>✅ <strong>Box-sizing: border-box</strong> on all elements</li>
+                <li>✅ <strong>Font size ≥ 16px</strong> on inputs</li>
+                <li>✅ <strong>Touch targets ≥ 44px</strong> for buttons/links</li>
+                <li>✅ Use <strong>flexbox/grid</strong> instead of fixed widths</li>
+                <li>✅ <strong>max-width: 100%</strong> on images</li>
+                <li>✅ Test with <strong>Chrome DevTools</strong> device emulator</li>
+                <li>✅ Consider <strong>dark mode</strong> and <strong>safe areas</strong></li>
+            </ul>
+        </div>
+
+        <div class="footer-note">
+            🚀 Built for beginners — copy, paste, and adapt!
+        </div>
+
+    </div>
+    <!-- end container -->
+
+    <!-- 
+      ============================================================
+      JAVASCRIPT FOR INTERACTIVE DEMO
+      ============================================================
+    -->
+    <script>
+        // Wait for DOM to load
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // --- DEMO 1: Button with counter ---
+            const demoButton = document.getElementById('demoButton');
+            const clickCount = document.getElementById('clickCount');
+            const buttonFeedback = document.getElementById('buttonFeedback');
+            const feedbackMessage = document.getElementById('feedbackMessage');
+            let count = 0;
+
+            demoButton.addEventListener('click', function(e) {
+                e.stopPropagation(); // Prevent card click
+                count++;
+                clickCount.textContent = count;
+                
+                // Show feedback with different messages based on count
+                let message = 'Button tapped! ';
+                if (count === 1) message += 'First tap! 🎉';
+                else if (count === 5) message += 'Five taps! Keep going! 💪';
+                else if (count === 10) message += 'Double digits! 🎊';
+                else if (count > 10) message += `You're on fire! 🔥`;
+                else message += `Tap #${count}`;
+                
+                feedbackMessage.textContent = message;
+                buttonFeedback.className = 'demo-feedback show success';
+                
+                // Auto-hide after 2 seconds
+                clearTimeout(window.buttonTimeout);
+                window.buttonTimeout = setTimeout(() => {
+                    buttonFeedback.className = 'demo-feedback';
+                }, 2000);
+            });
+
+            // --- DEMO 2: Color changer ---
+            const colorBox = document.getElementById('colorBox');
+            const colorFeedback = document.getElementById('colorFeedback');
+            const colorMessage = document.getElementById('colorMessage');
+            const colorButtons = document.querySelectorAll('[data-color]');
+            
+            // Function to change color
+            function changeColor(color, source) {
+                colorBox.style.backgroundColor = color;
+                
+                // Get color name
+                const colorNames = {
+                    '#2563eb': 'Blue',
+                    '#16a34a': 'Green',
+                    '#dc2626': 'Red'
+                };
+                const colorName = colorNames[color] || 'Custom';
+                
+                colorMessage.textContent = `Color changed to ${colorName}! ${source === 'box' ? '👆' : '🎨'}`;
+                colorFeedback.className = 'demo-feedback show info';
+                
+                clearTimeout(window.colorTimeout);
+                window.colorTimeout = setTimeout(() => {
+                    colorFeedback.className = 'demo-feedback';
+                }, 2000);
+            }
+            
+            // Click on color box
+            colorBox.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const colors = ['#2563eb', '#16a34a', '#dc2626', '#8b5cf6', '#f59e0b'];
+                const currentColor = colorBox.style.backgroundColor;
+                let newColor = colors[0];
+                
+                // Find next color in cycle
+                for (let i = 0; i < colors.length; i++) {
+                    if (currentColor === colors[i] || (i === 0 && !colors.includes(currentColor))) {
+                        newColor = colors[(i + 1) % colors.length];
+                        break;
+                    }
+                }
+                changeColor(newColor, 'box');
+            });
+            
+            // Click on color buttons
+            colorButtons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const color = this.dataset.color;
+                    changeColor(color, 'button');
+                });
+            });
+
+            // --- DEMO 3: Input field with real-time feedback ---
+            const demoInput = document.getElementById('demoInput');
+            const inputFeedback = document.getElementById('inputFeedback');
+            const typedText = document.getElementById('typedText');
+            
+            demoInput.addEventListener('input', function(e) {
+                e.stopPropagation();
+                const text = this.value || '(nothing yet)';
+                typedText.textContent = text;
+                
+                inputFeedback.className = 'demo-feedback show info';
+                document.getElementById('inputMessage').innerHTML = `You typed: <span id="typedText">${text}</span>`;
+                
+                clearTimeout(window.inputTimeout);
+                window.inputTimeout = setTimeout(() => {
+                    if (this.value) {
+                        // Keep showing if there's text
+                    } else {
+                        inputFeedback.className = 'demo-feedback';
+                    }
+                }, 3000);
+            });
+
+            // --- DEMO 4: Image interaction ---
+            const demoImage = document.getElementById('demoImage');
+            const imageFeedback = document.getElementById('imageFeedback');
+            
+            demoImage.addEventListener('click', function(e) {
+                e.stopPropagation();
+                // Change image source to show responsiveness
+                const images = [
+                    'https://placehold.co/800x300/2563eb/white?text=Responsive+Image+-+Scales+to+fit',
+                    'https://placehold.co/800x300/16a34a/white?text=Green+Image+-+Always+Responsive',
+                    'https://placehold.co/800x300/dc2626/white?text=Red+Image+-+Never+Overflows',
+                    'https://placehold.co/800x300/8b5cf6/white?text=Purple+Image+-+Works+Everywhere'
+                ];
+                const currentSrc = this.src;
+                let newSrc = images[0];
+                
+                for (let i = 0; i < images.length; i++) {
+                    if (currentSrc === images[i] || (i === 0 && !images.includes(currentSrc))) {
+                        newSrc = images[(i + 1) % images.length];
+                        break;
+                    }
+                }
+                
+                this.src = newSrc;
+                document.getElementById('imageMessage').textContent = 'Image changed! 🖼️';
+                imageFeedback.className = 'demo-feedback show success';
+                
+                clearTimeout(window.imageTimeout);
+                window.imageTimeout = setTimeout(() => {
+                    imageFeedback.className = 'demo-feedback';
+                }, 2000);
+            });
+
+            // --- Card interactions (visual feedback) ---
+            document.querySelectorAll('.interactive-card').forEach(card => {
+                card.addEventListener('click', function(e) {
+                    // Don't trigger if clicking on interactive elements inside
+                    if (e.target.closest('button') || e.target.closest('input') || e.target.closest('.color-box') || e.target.closest('img')) {
+                        return;
+                    }
+                    
+                    // Show a brief "card tapped" feedback
+                    const feedback = this.querySelector('.demo-feedback');
+                    if (feedback) {
+                        const messageEl = feedback.querySelector('span:last-child') || feedback.querySelector('span');
+                        if (messageEl && !feedback.closest('#demoCard1') && !feedback.closest('#demoCard2') && !feedback.closest('#demoCard3')) {
+                            // Only for cards without their own feedback
+                            const originalText = messageEl.textContent;
+                            messageEl.textContent = 'Card tapped! 👆';
+                            feedback.className = 'demo-feedback show warning';
+                            setTimeout(() => {
+                                feedback.className = 'demo-feedback';
+                                messageEl.textContent = originalText;
+                            }, 1500);
+                        }
+                    }
+                });
+            });
+
+            console.log('✅ Interactive demo loaded successfully!');
+        });
+    </script>
+
+</body>
+</html>

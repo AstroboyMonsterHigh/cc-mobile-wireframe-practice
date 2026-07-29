@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML &amp; CSS Cheatsheet — Mobile-First Edition</title>
+<style>
+  :root{
+    --bg: #1b1b26;
+    --panel: #232333;
+    --panel-2: #2a2a3d;
+    --line: #383852;
+    --text: #e7e7f2;
+    --muted: #9797b8;
+    --blue: #7dc4ff;
+    --green: #a6e3a1;
+    --peach: #f9a875;
+    --pink: #f4a3c9;
+    --mono: "SF Mono", "JetBrains Mono", Consolas, "Courier New", monospace;
+    --sans: -apple-system, "Segoe UI", Inter, Roboto, sans-serif;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.55;
+    padding-bottom: 4rem;
+  }
+
+  /* ---- top bar / hero ---- */
+  header{
+    padding: 2.5rem 1.5rem 2rem;
+    border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(circle at 15% 20%, rgba(125,196,255,0.08), transparent 45%),
+      radial-gradient(circle at 85% 0%, rgba(249,168,117,0.08), transparent 45%);
+  }
+  .eyebrow{
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--peach);
+    margin: 0 0 0.6rem;
+  }
+  h1{
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.6rem, 5vw, 2.3rem);
+    letter-spacing: -0.02em;
+  }
+  header p{
+    margin: 0;
+    color: var(--muted);
+    max-width: 60ch;
+    font-size: 0.95rem;
+  }
+
+  /* ---- sticky nav (scrolls as chips on mobile) ---- */
+  nav{
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(27,27,38,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+    padding: 0.6rem 1rem;
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  nav a{
+    flex: 0 0 auto;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0.4rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  nav a:hover{ color: var(--blue); border-color: var(--blue); }
+
+  main{
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+
+  section{
+    padding: 2.4rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  section:last-child{ border-bottom: none; }
+
+  .num{
+    font-family: var(--mono);
+    color: var(--peach);
+    font-size: 0.8rem;
+  }
+  h2{
+    margin: 0.2rem 0 0.9rem;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+  h2 span.tag{
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0.15rem 0.4rem;
+    font-weight: 400;
+  }
+
+  p{ color: var(--text); }
+  .note{
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  /* ---- callouts ---- */
+  .callout{
+    border-left: 3px solid var(--blue);
+    background: var(--panel);
+    padding: 0.9rem 1rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1rem 0;
+    font-size: 0.92rem;
+  }
+  .callout.warn{ border-left-color: var(--peach); }
+  .callout strong{ color: var(--blue); }
+  .callout.warn strong{ color: var(--peach); }
+
+  /* ---- code blocks ---- */
+  pre{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    margin: 0.8rem 0;
+    line-height: 1.5;
+  }
+  code{
+    font-family: var(--mono);
+    font-size: 0.85em;
+    background: var(--panel-2);
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+  }
+  pre code{ background: none; padding: 0; }
+
+  .cm{ color: var(--muted); }        /* comment */
+  .kw{ color: var(--pink); }         /* keyword/selector */
+  .pr{ color: var(--blue); }         /* property */
+  .vl{ color: var(--green); }        /* value */
+  .tg{ color: var(--peach); }        /* html tag */
+  .at{ color: var(--blue); }         /* attribute */
+  .st{ color: var(--green); }        /* string */
+
+  /* ---- tables ---- */
+  table{
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin: 0.8rem 0;
+  }
+  th, td{
+    text-align: left;
+    padding: 0.55rem 0.6rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  th{
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  td code{ white-space: nowrap; }
+
+  /* ---- live demo strip ---- */
+  .demo{
+    border: 1px dashed var(--line);
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 1rem 0;
+    background: var(--panel);
+  }
+  .demo-label{
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-bottom: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .flex-demo{ display:flex; gap:0.5rem; flex-wrap:wrap; }
+  .flex-demo div, .grid-demo div{
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 0.7rem;
+    text-align:center;
+    font-family: var(--mono);
+    font-size:0.8rem;
+    color: var(--blue);
+    flex: 1 1 80px;
+  }
+  .grid-demo{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px,1fr));
+    gap:0.5rem;
+  }
+
+  .tap-demo{
+    display:flex;
+    gap:0.6rem;
+    flex-wrap:wrap;
+  }
+  .tap-good, .tap-bad{
+    font-family: var(--mono);
+    font-size:0.78rem;
+    border-radius:8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#1b1b26;
+    font-weight:600;
+  }
+  .tap-good{ width:44px; height:44px; background: var(--green); }
+  .tap-bad{ width:22px; height:22px; background: var(--pink); font-size:0.6rem; }
+
+  /* ---- checklist ---- */
+  ul.checklist{ list-style:none; padding:0; margin:0.8rem 0; }
+  ul.checklist li{
+    padding: 0.5rem 0 0.5rem 1.6rem;
+    position: relative;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.9rem;
+  }
+  ul.checklist li:last-child{ border-bottom:none; }
+  ul.checklist li::before{
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--green);
+    font-family: var(--mono);
+  }
+
+  footer{
+    text-align:center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    padding: 2rem 1rem 0;
+    font-family: var(--mono);
+  }
+
+  @media (max-width: 480px){
+    header{ padding: 2rem 1rem 1.5rem; }
+    section{ padding: 1.8rem 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">// beginner reference</p>
+  <h1>HTML &amp; CSS Cheatsheet</h1>
+  <p>The core tags, properties, and — since you asked specifically about mobile — every setting you need so your page doesn't break, zoom weirdly, or feel un-tappable on a phone.</p>
+</header>
+
+<nav>
+  <a href="#viewport">Viewport</a>
+  <a href="#units">Units</a>
+  <a href="#media">Media queries</a>
+  <a href="#touch">Touch targets</a>
+  <a href="#flex">Flexbox</a>
+  <a href="#grid">Grid</a>
+  <a href="#box">Box model</a>
+  <a href="#html-tags">HTML tags</a>
+  <a href="#selectors">Selectors</a>
+  <a href="#gotchas">Mobile gotchas</a>
+</nav>
+
+<main>
+
+  <section id="viewport">
+    <p class="num">01</p>
+    <h2>The viewport meta tag <span class="tag">non-negotiable</span></h2>
+    <p>Without this single line, mobile browsers render your page at desktop width (~980px) and shrink it to fit — text becomes tiny and "responsive" CSS never even kicks in. It goes in every page's <code>&lt;head&gt;</code>.</p>
+<pre><code><span class="tg">&lt;head&gt;</span>
+  <span class="tg">&lt;meta</span> <span class="at">charset</span>=<span class="st">"UTF-8"</span><span class="tg">&gt;</span>
+  <span class="tg">&lt;meta</span> <span class="at">name</span>=<span class="st">"viewport"</span> <span class="at">content</span>=<span class="st">"width=device-width, initial-scale=1.0"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;/head&gt;</span></code></pre>
+    <div class="callout">
+      <strong>What it does:</strong> <code>width=device-width</code> tells the browser to use the actual screen width instead of a fake desktop width. <code>initial-scale=1.0</code> sets the starting zoom level to 100%.
+    </div>
+  </section>
+
+  <section id="units">
+    <p class="num">02</p>
+    <h2>Units: which one, when</h2>
+    <table>
+      <tr><th>Unit</th><th>Relative to</th><th>Use it for</th></tr>
+      <tr><td><code>px</code></td><td>fixed pixels</td><td>Borders, shadows — things that shouldn't scale</td></tr>
+      <tr><td><code>rem</code></td><td>root font-size (usually 16px)</td><td>Font sizes, spacing — scales if user changes browser text size</td></tr>
+      <tr><td><code>em</code></td><td>parent element's font-size</td><td>Spacing that should scale with a specific component's text</td></tr>
+      <tr><td><code>%</code></td><td>parent element's size</td><td>Widths inside a flexible container</td></tr>
+      <tr><td><code>vw</code> / <code>vh</code></td><td>1% of viewport width/height</td><td>Full-screen sections, hero heights</td></tr>
+      <tr><td><code>fr</code></td><td>leftover space in a grid</td><td>Grid column/row sizing only</td></tr>
+    </table>
+    <div class="callout">
+      <strong>Default habit:</strong> use <code>rem</code> for font sizes and spacing, <code>%</code> or <code>fr</code> for layout widths. Avoid fixed <code>px</code> widths on containers — they don't shrink on small screens.
+    </div>
+  </section>
+
+  <section id="media">
+    <p class="num">03</p>
+    <h2>Media queries &amp; mobile-first breakpoints</h2>
+    <p><strong>Mobile-first</strong> means: write your base CSS for small screens, then use <code>min-width</code> queries to add complexity as the screen grows. It's easier to add layout than remove it.</p>
+<pre><code><span class="cm">/* base styles = mobile, no media query needed */</span>
+<span class="kw">.card</span> {
+  <span class="pr">display</span>: <span class="vl">block</span>;
+  <span class="pr">width</span>: <span class="vl">100%</span>;
+}
+
+<span class="cm">/* tablet and up */</span>
+<span class="kw">@media</span> (<span class="pr">min-width</span>: <span class="vl">600px</span>) {
+  <span class="kw">.card</span> { <span class="pr">display</span>: <span class="vl">flex</span>; }
+}
+
+<span class="cm">/* desktop and up */</span>
+<span class="kw">@media</span> (<span class="pr">min-width</span>: <span class="vl">1024px</span>) {
+  <span class="kw">.card</span> { <span class="pr">max-width</span>: <span class="vl">960px</span>; }
+}</code></pre>
+    <table>
+      <tr><th>Common breakpoint</th><th>Roughly targets</th></tr>
+      <tr><td><code>480px</code></td><td>Large phones</td></tr>
+      <tr><td><code>600–768px</code></td><td>Small tablets / phones landscape</td></tr>
+      <tr><td><code>1024px</code></td><td>Tablets / small laptops</td></tr>
+      <tr><td><code>1280px+</code></td><td>Desktop</td></tr>
+    </table>
+    <p class="note">These are guidelines, not rules — the best breakpoint is wherever <em>your</em> layout starts to look cramped, not a specific device width.</p>
+  </section>
+
+  <section id="touch">
+    <p class="num">04</p>
+    <h2>Touch target sizing</h2>
+    <p>Fingers are much less precise than a mouse cursor. Apple and Google both recommend a minimum tappable area of <strong>44×44px</strong> (iOS) or <strong>48×48px</strong> (Android).</p>
+    <div class="demo">
+      <div class="demo-label">too small vs. tappable</div>
+      <div class="tap-demo">
+        <div class="tap-bad">22px</div>
+        <div class="tap-good">44px</div>
+      </div>
+    </div>
+<pre><code><span class="kw">button</span>, <span class="kw">a</span> {
+  <span class="pr">min-height</span>: <span class="vl">44px</span>;
+  <span class="pr">min-width</span>: <span class="vl">44px</span>;
+  <span class="pr">padding</span>: <span class="vl">0.6rem 1rem</span>;
+}</code></pre>
+    <p class="note">Also leave real space <em>between</em> tappable elements — cramped buttons cause mis-taps even if each one is individually big enough.</p>
+  </section>
+
+  <section id="flex">
+    <p class="num">05</p>
+    <h2>Flexbox quick reference</h2>
+    <p>Best for one-dimensional layout — a row or a column of items.</p>
+    <div class="demo">
+      <div class="demo-label">display: flex; gap: 0.5rem;</div>
+      <div class="flex-demo">
+        <div>1</div><div>2</div><div>3</div>
+      </div>
+    </div>
+<pre><code><span class="kw">.container</span> {
+  <span class="pr">display</span>: <span class="vl">flex</span>;
+  <span class="pr">flex-direction</span>: <span class="vl">row</span>;      <span class="cm">/* or column */</span>
+  <span class="pr">justify-content</span>: <span class="vl">center</span>;  <span class="cm">/* main axis */</span>
+  <span class="pr">align-items</span>: <span class="vl">center</span>;      <span class="cm">/* cross axis */</span>
+  <span class="pr">flex-wrap</span>: <span class="vl">wrap</span>;         <span class="cm">/* let items drop to new line */</span>
+  <span class="pr">gap</span>: <span class="vl">1rem</span>;
+}</code></pre>
+    <div class="callout">
+      <strong>Mobile tip:</strong> <code>flex-direction: column</code> on small screens, switch to <code>row</code> inside a <code>min-width</code> media query — a very common mobile-first pattern.
+    </div>
+  </section>
+
+  <section id="grid">
+    <p class="num">06</p>
+    <h2>CSS Grid quick reference</h2>
+    <p>Best for two-dimensional layout — rows <em>and</em> columns at once.</p>
+    <div class="demo">
+      <div class="demo-label">grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));</div>
+      <div class="grid-demo">
+        <div>A</div><div>B</div><div>C</div><div>D</div>
+      </div>
+    </div>
+<pre><code><span class="kw">.container</span> {
+  <span class="pr">display</span>: <span class="vl">grid</span>;
+  <span class="pr">grid-template-columns</span>: <span class="vl">repeat(auto-fit, minmax(150px, 1fr))</span>;
+  <span class="pr">gap</span>: <span class="vl">1rem</span>;
+}</code></pre>
+    <p class="note"><code>auto-fit, minmax(150px, 1fr)</code> is a favorite responsive trick: it auto-calculates how many columns fit, no media query required.</p>
+  </section>
+
+  <section id="box">
+    <p class="num">07</p>
+    <h2>The box model</h2>
+    <p>Every element is a box: content → padding → border → margin. Always start your stylesheet with this reset — it changes how width is calculated so padding doesn't blow out your layout.</p>
+<pre><code><span class="kw">*</span> {
+  <span class="pr">box-sizing</span>: <span class="vl">border-box</span>;
+}</code></pre>
+    <table>
+      <tr><th>Without <code>border-box</code></th><th>With <code>border-box</code> (recommended)</th></tr>
+      <tr><td>width = content only; padding/border add on top</td><td>width = content + padding + border, all included</td></tr>
+    </table>
+  </section>
+
+  <section id="html-tags">
+    <p class="num">08</p>
+    <h2>Essential HTML tags</h2>
+    <table>
+      <tr><th>Tag</th><th>Purpose</th></tr>
+      <tr><td><code>&lt;header&gt;</code></td><td>Intro / branding area for a page or section</td></tr>
+      <tr><td><code>&lt;nav&gt;</code></td><td>Navigation links</td></tr>
+      <tr><td><code>&lt;main&gt;</code></td><td>The primary content (one per page)</td></tr>
+      <tr><td><code>&lt;section&gt;</code></td><td>A thematic grouping of content</td></tr>
+      <tr><td><code>&lt;article&gt;</code></td><td>Self-contained content (a post, a card)</td></tr>
+      <tr><td><code>&lt;div&gt;</code></td><td>Generic block container, no meaning</td></tr>
+      <tr><td><code>&lt;span&gt;</code></td><td>Generic inline container, no meaning</td></tr>
+      <tr><td><code>&lt;button&gt;</code></td><td>Clickable action</td></tr>
+      <tr><td><code>&lt;a href=""&gt;</code></td><td>Link to another page or section</td></tr>
+      <tr><td><code>&lt;img src="" alt=""&gt;</code></td><td>Image — <code>alt</code> is required for accessibility</td></tr>
+      <tr><td><code>&lt;footer&gt;</code></td><td>Closing area — contact, copyright, links</td></tr>
+    </table>
+    <p class="note">Rule of thumb: reach for a semantic tag (<code>header</code>, <code>nav</code>, <code>article</code>...) before <code>div</code> — it helps screen readers and search engines understand your page.</p>
+  </section>
+
+  <section id="selectors">
+    <p class="num">09</p>
+    <h2>CSS selectors cheat table</h2>
+    <table>
+      <tr><th>Selector</th><th>Selects</th></tr>
+      <tr><td><code>.class</code></td><td>Any element with <code>class="class"</code></td></tr>
+      <tr><td><code>#id</code></td><td>The one element with that <code>id</code></td></tr>
+      <tr><td><code>tag</code></td><td>All elements of that tag, e.g. <code>p</code></td></tr>
+      <tr><td><code>.parent .child</code></td><td>Any <code>.child</code> nested anywhere inside <code>.parent</code></td></tr>
+      <tr><td><code>.parent &gt; .child</code></td><td>Only direct children</td></tr>
+      <tr><td><code>a:hover</code></td><td>An element while the mouse is over it</td></tr>
+      <tr><td><code>input:focus</code></td><td>An element while it's active/selected</td></tr>
+      <tr><td><code>li:first-child</code></td><td>The first item in a list of siblings</td></tr>
+      <tr><td><code>[type="text"]</code></td><td>Elements with a matching attribute</td></tr>
+    </table>
+  </section>
+
+  <section id="gotchas">
+    <p class="num">10</p>
+    <h2>Mobile-specific gotchas to know early</h2>
+    <ul class="checklist">
+      <li><strong>iOS input zoom:</strong> if a text input's <code>font-size</code> is under 16px, Safari auto-zooms in when it's tapped. Keep form inputs at <code>font-size: 16px</code> or larger.</li>
+      <li><strong>Tap highlight color:</strong> mobile browsers show a gray flash on tap by default. Control it with <code>-webkit-tap-highlight-color: transparent;</code> if you're styling your own tap feedback.</li>
+      <li><strong>Horizontal overflow:</strong> one element wider than the screen (a fixed-width image, an un-wrapped long word) creates sideways scroll on the whole page. Set <code>max-width: 100%</code> on images and <code>overflow-x: hidden</code> as a last-resort safety net.</li>
+      <li><strong>Safe areas on notched phones:</strong> content can hide behind the notch or home indicator. Use <code>padding: env(safe-area-inset-top) env(safe-area-inset-right) ...</code> for full-bleed layouts.</li>
+      <li><strong>Hover doesn't exist on touch:</strong> don't hide critical info or controls behind a <code>:hover</code> state only — there's no mouse to hover with.</li>
+      <li><strong>Test at real widths:</strong> use your browser's device toolbar (usually <code>Cmd/Ctrl + Shift + M</code>) rather than just shrinking the window — it also simulates touch and correct viewport behavior.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  saved as html-css-cheatsheet.html — open it anytime, no server needed
+</footer>
+
+</body>
+</html>
