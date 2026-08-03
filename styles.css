@@ -35,6 +35,16 @@ button, a {
 }
 
 /* Profile */
+.profile {
+}
+
+.profile img {
+    border: 2px solid purple;
+    position: relative;
+    top: 50%;
+    left: 50%;
+    height: 10vh;
+}
 
 /* Stats */
 .stats {
@@ -42,13 +52,15 @@ button, a {
 }
 
 .stats-box {
+    border: 2px solid red;
+    display: block;
+    margin: 10px;
 }
 
 /* Buttons */
 
 /* Activity */
 .card {
-    display: block;
 }
 
 .card-box {
@@ -68,12 +80,11 @@ button, a {
 }
 
 .card-icon {
-    border: 2px solid purple;
     background-color: #e2e2e2;
     padding: 5px;
 }
 
 .card-text {
-} 
+}  
 
 /* Footer */
