@@ -24,6 +24,7 @@ button, a {
   min-height: 44px;
   min-width: 44px;
   padding: 0.6rem 1rem;
+  margin: 6px;
 }
 
 
@@ -32,35 +33,53 @@ button, a {
 /* Header */
 .header {
     display: flex;
+    justify-content: center;
 }
 
 /* Profile */
 .profile {
+    display: grid;
+    place-items: center;
+    
+    
+    img {
+        width: 150px;
+        padding: 10px 0;
+    }
+    
+    h1,h4 {
+        margin: 4px;
+    }
 }
 
-.profile img {
-    border: 2px solid purple;
-    position: relative;
-    top: 50%;
-    left: 50%;
-    height: 10vh;
-}
 
 /* Stats */
 .stats {
     display: flex;
+    justify-content: center;
 }
 
 .stats-box {
-    border: 2px solid red;
-    display: block;
+    display: flex;
+    flex-direction: column;
     margin: 10px;
 }
 
+.stats-info {
+    display: flex;
+    justify-content: center; 
+}
+
 /* Buttons */
+.buttons {
+    display: grid;
+    place-items: center;
+}
 
 /* Activity */
 .card {
+    display: flex;
+    flex-direction: column;
 }
 
 .card-box {
