@@ -4,6 +4,10 @@ mobile wireframe
 Codecademy
 */
 
+h3 {
+    border: 2px line red;
+}
+
 /* base styles = mobile, no media query needed */
 .card {
   display: block;
@@ -13,7 +17,7 @@ Codecademy
 /* tablet and up */
 @media (min-width: 600px) {
   .card { display: flex; }
-}
+} 
 
 /* desktop and up */
 @media (min-width: 1024px) {
@@ -27,83 +31,89 @@ button, a {
   margin: 6px;
 }
 
-
 /* -- My Edits -- */
 
 /* Header */
 .header {
-    display: flex;
-    justify-content: center;
+  display: flex;
+  justify-content: center;
 }
 
 /* Profile */
 .profile {
-    display: grid;
-    place-items: center;
-    
-    
-    img {
-        width: 150px;
-        padding: 10px 0;
-    }
-    
-    h1,h4 {
-        margin: 4px;
-    }
-}
+  display: grid;
+  place-items: center;
 
+  img {
+    width: 150px;
+    padding: 10px 0;
+  }
+
+  h1, h4 {
+    margin: 4px;
+  }
+}
 
 /* Stats */
 .stats {
-    display: flex;
-    justify-content: center;
+  display: flex;
+  justify-content: center;
 }
 
 .stats-box {
-    display: flex;
-    flex-direction: column;
-    margin: 10px;
+  display: flex;
+  flex-direction: column;
+  margin: 10px;
 }
 
 .stats-info {
-    display: flex;
-    justify-content: center; 
+  display: flex;
+  justify-content: center;
 }
 
 /* Buttons */
 .buttons {
-    display: grid;
-    place-items: center;
+  display: grid;
+  place-items: center;
 }
 
 /* Activity */
+.activity {
+    display: grid;
+    justify-content: center;
+}
+
 .card {
-    display: flex;
     flex-direction: column;
 }
 
 .card-box {
-    border: 2px solid black;
-    display: flex;
-    max-width: 350px;
+  border: 2px solid black;
+  display: flex;
+  max-width: 350px;
+  margin: 2px;
 }
 
 .card-box, .card-icon {
-    border-radius: 5px;
+  border-radius: 5px;
 }
 
 .card-icon, .card-text {
-    display: flex;
-    align-items: center;
-    margin: 10px;
+  display: flex;
+  align-items: center;
+  margin: 10px;
 }
 
 .card-icon {
-    background-color: #e2e2e2;
-    padding: 5px;
+  background-color: #e2e2e2;
+  padding: 5px;
 }
 
 .card-text {
-}  
+}
 
 /* Footer */
+.footer {
+  display: flex;
+  justify-content: center;
+}
